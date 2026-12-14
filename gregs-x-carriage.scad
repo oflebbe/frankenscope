@@ -1,4 +1,4 @@
-// Gregs PRUSA Mendel  
+// Gregs PRUSA Mendel 
 // X-carriage
 // Used for sliding on X axis
 // GNU GPL v2
@@ -18,9 +18,9 @@ schmelzmutter=4;
  * @using 4 m3washer
  * @using 4 m3nut
  * @using 4 bushing
- */ 
+ */
 
-belt_clamp_thickness=2; 
+belt_clamp_thickness=2;
 belt_clamp_width=m3_diameter+3*belt_clamp_thickness+2;
 fan_hole_separation=32; // check
 fan_support_block=11;
@@ -41,10 +41,10 @@ gregs_x_carriage();
 
 //y_axis_holder ();
 
-module gregs_x_carriage(with_fanmount=false) 
+module gregs_x_carriage(with_fanmount=false)
 {
     mikroskop();
-    
+   
 	difference()
 	{
 		union ()
@@ -92,7 +92,7 @@ color([0,0,1])
 		
 			for (i=[-1,1])
 			translate([-25-13.5-1,i*(lm8uu_holder_length/2+belt_clamp_width/2)])
-			rotate(90*(i+1)+180) 
+			rotate(90*(i+1)+180)
 			belt_clamp_socket ();
 		}
 	
@@ -109,7 +109,7 @@ color([0,0,1])
 
 		for (i=[-1,1])
 		translate([-25-13.5-1,i*(lm8uu_holder_length/2+belt_clamp_width/2)])
-		rotate(90*(i+1)+180) 
+		rotate(90*(i+1)+180)
 		belt_clamp_holes();
 
 		// Cable tie holes.
@@ -136,11 +136,11 @@ color([0,0,1])
 			translate([-50/2-lm8uu_holder_width/2,-lm8uu_holder_length/2,0])
 			render()
 			lm8uu_bearing_holder();
-            
+           
 		}
 
 		cable_tie_holes();
-        
+       
 	}		
 }
 
@@ -167,7 +167,7 @@ module cable_tie_holes ()
 clearance=0.7;
 lm8uu_diameter=15+clearance;
 lm8uu_length=24+clearance;
-lm8uu_support_thickness=3.2; 
+lm8uu_support_thickness=3.2;
 lm8uu_end_diameter=m8_diameter+1.5;
 
 lm8uu_holder_width=lm8uu_diameter+2*lm8uu_support_thickness;
@@ -253,7 +253,7 @@ module belt_clamp_socket()
 }
 
 belt_width=6;
-belt_thickness=1.5; 
+belt_thickness=1.5;
 tooth_height=1.5;
 tooth_spacing=5;
 
@@ -294,7 +294,7 @@ module belt_clamp_holes()
 		rotate(360/16)
 		cylinder(r=m3_diameter/2-0.3 /*tight*/ ,h=belt_clamp_width+2,center=true,$fn=8);
 
-		rotate([90,0,0]) 
+		rotate([90,0,0])
 		translate([0,0,belt_clamp_width/2])
 		cylinder(r=m3_nut_diameter/2-0.3 /*tight*/ ,h=3.4,center=true,$fn=6);
 	}
@@ -327,7 +327,7 @@ module belt_clamp()
 	}
 }
 
-module barbell (x1,x2,r1,r2,r3,r4) 
+module barbell (x1,x2,r1,r2,r3,r4)
 {
 	x3=triangulate (x1,x2,r1+r3,r2+r3);
 	x4=triangulate (x2,x1,r2+r4,r1+r4);
@@ -357,8 +357,8 @@ fan_diameter=36;
 fan_hole_height=5.5;
 
 
-function triangulate (point1, point2, length1, length2) = 
-point1 + 
+function triangulate (point1, point2, length1, length2) =
+point1 +
 length1*rotated(
 atan2(point2[1]-point1[1],point2[0]-point1[0])+
 angle(distance(point1,point2),length1,length2));
@@ -367,6 +367,6 @@ function distance(point1,point2)=
 sqrt((point1[0]-point2[0])*(point1[0]-point2[0])+
 (point1[1]-point2[1])*(point1[1]-point2[1]));
 
-function angle(a,b,c) = acos((a*a+b*b-c*c)/(2*a*b)); 
+function angle(a,b,c) = acos((a*a+b*b-c*c)/(2*a*b));
 
 function rotated(a)=[cos(a),sin(a),0];

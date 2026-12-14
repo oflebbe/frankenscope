@@ -30,7 +30,7 @@ difference() {
 translate([-30,(-aussenring-10)/2,12])rotate([0,90,0])cylinder(r=d/2,h=60);
 translate([-30,(-aussenring-10)/2,6])rotate([0,90,0])cylinder(r=d/2,h=60);
 }
-    
-    
+   
+   
 }
 //mikroskop();
